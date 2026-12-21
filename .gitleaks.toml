@@ -1,7 +1,7 @@
 # Secret scanning for this repository: the default rules, minus the conformance vectors and test fixtures.
 # Those files are full of public keys, hashes, signatures and test tokens generated for the suite; every hit in
 # them was reviewed and none is a credential. Nothing else is excluded.
-title = "boli kernel"
+title = "kruskal kernel"
 
 [extend]
 useDefault = true

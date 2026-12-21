@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //! BIP143 signature hashes for a single-input P2WSH spend, with the varying fields (nSequence, nLockTime) exposed so the
 //! search can reuse SHA-256 midstates. SHA-256 is the `sha2` crate throughout.
 

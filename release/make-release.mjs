@@ -28,7 +28,7 @@ const release = {
   format: "verifier-release/2",
   name: "evidence-verifier",
   version,
-  source: { repository: "bolitechnology/kernel", commit: git("rev-parse", "HEAD"), tree: git("rev-parse", "HEAD^{tree}") },
+  source: { repository: "kruskalsystems/kernel", commit: git("rev-parse", "HEAD"), tree: git("rev-parse", "HEAD^{tree}") },
   build: {
     recipe: "release/Containerfile built by release/build.sh",
     rust_image: env.RUST_IMAGE, node_image: env.NODE_IMAGE, std_tree_sha256: env.STD_TREE_SHA256,

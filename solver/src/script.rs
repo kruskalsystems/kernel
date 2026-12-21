@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //! The locking script (paper Section 6 and Appendix C) and the witness layout it implies. The stack depths are not
 //! copied from the paper: a small stack model derives them, and a test compares them with the paper's formulas.
 

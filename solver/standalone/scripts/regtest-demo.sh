@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT OR Apache-2.0
-# Copyright 2026 Boli and contributors.
+# Copyright 2026 Kruskal and contributors.
 #
 # One vault, one spend, on a throwaway Bitcoin Core regtest chain. Needs only Bitcoin Core and Rust.
 #
@@ -28,7 +28,7 @@ trap cleanup EXIT
 
 if [ "$GPU" = 1 ]; then FEATURES=(--features gpu); SOLVE=(--gpu); else FEATURES=(); SOLVE=(--threads "$THREADS"); fi
 (cd "$ROOT" && cargo build --release --locked "${FEATURES[@]}")
-SOLVER="$ROOT/target/release/boli-solver"
+SOLVER="$ROOT/target/release/kruskal-solver"
 
 mkdir -p "$WORK/node"
 "${BIN}bitcoind" -regtest "-datadir=$WORK/node" "-rpcport=$PORT" -rpcuser=t -rpcpassword=t \

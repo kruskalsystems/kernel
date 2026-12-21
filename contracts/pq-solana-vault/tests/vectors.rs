@@ -4,7 +4,7 @@
 //! `cargo test` (SHA-256 comes from the same `hashv` call, which is a library off chain and a syscall on chain).
 
 use base64::{engine::general_purpose::STANDARD, Engine};
-use boli_pq_vault::{encode_record, key_id, registration_digest, spend_digest, wots};
+use kruskal_pq_vault::{encode_record, key_id, registration_digest, spend_digest, wots};
 use serde_json::Value;
 use solana_program::{hash::hashv, pubkey::Pubkey};
 use std::str::FromStr;
@@ -87,7 +87,7 @@ fn vault_address_vectors() {
         }
         let program = Pubkey::from_str(i["program_id"].as_str().unwrap()).unwrap();
         let id = key_id(&b64(&i["public_key"]));
-        let (address, bump) = Pubkey::find_program_address(&[boli_pq_vault::VAULT_SEED, &id], &program);
+        let (address, bump) = Pubkey::find_program_address(&[kruskal_pq_vault::VAULT_SEED, &id], &program);
         assert_eq!(address.to_string(), e["address"].as_str().unwrap(), "vector {}", v["id"]);
         assert_eq!(bump as u64, e["bump"].as_u64().unwrap(), "vector {}", v["id"]);
         ran += 1;
@@ -127,7 +127,7 @@ fn recovery_vectors() {
             "recovery_address" if e.get("address").is_some() => {
                 let program = Pubkey::from_str(i["program_id"].as_str().unwrap()).unwrap();
                 let vault = Pubkey::from_str(i["vault"].as_str().unwrap()).unwrap();
-                let (address, bump) = Pubkey::find_program_address(&[boli_pq_vault::RECOVERY_SEED, vault.as_ref()], &program);
+                let (address, bump) = Pubkey::find_program_address(&[kruskal_pq_vault::RECOVERY_SEED, vault.as_ref()], &program);
                 assert_eq!(address.to_string(), e["address"].as_str().unwrap(), "vector {}", v["id"]);
                 assert_eq!(bump as u64, e["bump"].as_u64().unwrap(), "vector {}", v["id"]);
                 addresses += 1;

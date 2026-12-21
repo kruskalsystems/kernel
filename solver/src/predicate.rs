@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //! The distance predicate (paper Sections 5.2.1 and 5.2.4) with the exact-length window, a sorted table of +-s_j for the
 //! O(log N) lookup, and the pool rules that decide which assignments the script accepts (Sections 6.1 and 6.2).
 

@@ -6,7 +6,7 @@ Offline triage of Bitcoin outputs by quantum exposure. No network, no dependenci
 
 Input is stdin or a file, one entry per line: an address or a scriptPubKey in hex, then optional flags
 "spent_before" (you know this address or script was spent from before) and "boli_vault" (you know this P2WSH is a
-one-time hash-based Boli vault). "#" starts a comment. Exit code 1 if any entry is invalid.
+one-time hash-based Kruskal vault). "#" starts a comment. Exit code 1 if any entry is invalid.
 
 | Class | Exposure | Why |
 |---|---|---|

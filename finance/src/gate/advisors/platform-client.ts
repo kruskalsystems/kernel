@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Live client for the Tenzro platform (forecasts, embeddings, chat). The key is read from the environment variable BOLI_TZL_KEY at construction and
+// Live client for the Tenzro platform (forecasts, embeddings, chat). The key is read from the environment variable KRUSKAL_TZL_KEY at construction and
 // is never logged, never put in an error message and never stored anywhere else. Tests inject a fake fetch; nothing here runs in the test suite.
 // Uses POST /forecasts (not /time/forecasts), so there is no signed receipt id to store.
 import type { ForecastClient, ForecastRequest, ForecastResponse } from "./forecast.ts";
@@ -11,8 +11,8 @@ export interface PlatformOptions { base_url?: string; key?: string; fetch?: type
 export class PlatformClient implements ForecastClient, EmbeddingClient, ExplainerClient {
   private readonly base: string; private readonly key: string; private readonly f: typeof fetch; private readonly timeout: number;
   constructor(o: PlatformOptions = {}) {
-    const key = o.key ?? process.env.BOLI_TZL_KEY;
-    if (!key) throw new Error("BOLI_TZL_KEY is not set");
+    const key = o.key ?? process.env.KRUSKAL_TZL_KEY;
+    if (!key) throw new Error("KRUSKAL_TZL_KEY is not set");
     this.key = key; this.base = (o.base_url ?? "https://platform.tenzro.xyz/v1").replace(/\/$/, ""); this.f = o.fetch ?? fetch; this.timeout = o.timeout_ms ?? 15000;
   }
   private async post(path: string, body: unknown): Promise<any> {

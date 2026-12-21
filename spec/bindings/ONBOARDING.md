@@ -6,7 +6,7 @@ Owner rule: a chain is `supported` only after all three gates pass. Otherwise it
 
 1. Conformance vectors pass: the binding has known-answer vectors (valid and invalid) and `npm test` passes with them.
 2. Public test-network run with receipts: a real spend on a public test network (not a local node alone), with the
-   transaction hash and the Boli receipt, and the receipt verifying offline. Recorded in the README evidence table.
+   transaction hash and the Kruskal receipt, and the receipt verifying offline. Recorded in the README evidence table.
 3. Tamper-rejection test: changing one byte of the signature, the sign bytes, the authority hash or the key makes
    verification fail, off chain and (where the chain verifies) on chain.
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// The external solver as a black box. Boli does not provide PQSB or any solver: the solver and the key live with the
+// The external solver as a black box. Kruskal does not provide PQSB or any solver: the solver and the key live with the
 // customer-side signer. This port is only the shape of the call, so governance and the dry-run can be tested.
 
 export interface SpendTemplate {
@@ -7,7 +7,7 @@ export interface SpendTemplate {
   /** Exact outputs, in order. `scriptPubKey` is hex. Clear signing shows these to the person. */
   outputs: { scriptPubKey: string; valueSats: bigint; label?: string }[];
   feeSats: bigint;
-  /** Hex digest of the transaction the solver must commit to, computed by the transaction builder (not by Boli). */
+  /** Hex digest of the transaction the solver must commit to, computed by the transaction builder (not by Kruskal). */
   sighash: string;
 }
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //! The nonce search and the public library API (request in, witness out, progress, cancel).
 //!
 //! Trial structure (paper Sections 5.2.6 and 8.1, which varied locktime and sequence): a trial is one (nSequence, nLockTime)

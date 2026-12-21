@@ -1,4 +1,4 @@
-# boli-solver
+# kruskal-solver
 
 An independent solver for the P2WSH (SegWit v0) introspection-signature lock described in the published PQSB paper. Clean-room: see `NOTICE`.
 
@@ -6,7 +6,7 @@ Experimental, unaudited, regtest and test mode only. The 80-bit level is an in-f
 
 ## What it does
 
-The lock is a Bitcoin script that checks 4h ECDSA relations on signature hashes of the spending transaction, with `h` positions drawing from `N` committed scalars. A spend is valid only if the transaction's signature hashes fall in narrow windows around the committed scalars (the "distance predicate", paper Section 5.2). The signer finds such a transaction by trying nonces (here nSequence and nLockTime, as in the paper's measured runs), then builds the witness with ordinary curve arithmetic. The solver also holds the one-time scalars and the owner's ordinary ECDSA key, so it is the customer-side signer's component, never run by Boli's servers.
+The lock is a Bitcoin script that checks 4h ECDSA relations on signature hashes of the spending transaction, with `h` positions drawing from `N` committed scalars. A spend is valid only if the transaction's signature hashes fall in narrow windows around the committed scalars (the "distance predicate", paper Section 5.2). The signer finds such a transaction by trying nonces (here nSequence and nLockTime, as in the paper's measured runs), then builds the witness with ordinary curve arithmetic. The solver also holds the one-time scalars and the owner's ordinary ECDSA key, so it is the customer-side signer's component, never run by Kruskal's servers.
 
 | Level | Forgery target | Layout | Expected nonce trials |
 |---|---|---|---|
@@ -20,23 +20,23 @@ The debug levels are the same lock with a longer first signature, each byte addi
 ## Command line
 
 ```
-boli-solver keygen  --level segwit-80 --out keys.json [--seed N]     # secret file: one-time scalars + ordinary key
-boli-solver address --keys keys.json                                  # witness script, scriptPubKey (P2WSH), size, op count
-boli-solver solve   --keys keys.json --request req.json [--threads N] [--seed N]
-boli-solver info    --level segwit-80
-boli-solver rate    --level segwit-80 --trials 16777216 --threads 1 [--no-midstate] [--no-sorted] [--eager]
-boli-solver distribution --level debug-64 --runs 100 --threads 1 --seed 1
+kruskal-solver keygen  --level segwit-80 --out keys.json [--seed N]     # secret file: one-time scalars + ordinary key
+kruskal-solver address --keys keys.json                                  # witness script, scriptPubKey (P2WSH), size, op count
+kruskal-solver solve   --keys keys.json --request req.json [--threads N] [--seed N]
+kruskal-solver info    --level segwit-80
+kruskal-solver rate    --level segwit-80 --trials 16777216 --threads 1 [--no-midstate] [--no-sorted] [--eager]
+kruskal-solver distribution --level debug-64 --runs 100 --threads 1 --seed 1
 ```
 
 `solve` reads a request `{inputs:[{txid,vout,value_sats}], outputs:[{script_pub_key,value_sats}], fee_sats, bit_level}` (exactly one input: the lock guards one input), prints one JSON object on stdout (`ok`, `witness.stack`, `bit_level`, `solver_ms`, `trials`, `tx{version,sequence,locktime}`, `tx_hex`) and progress lines `{"progress":{trials,elapsed_ms,rate}}` on stderr. A line `cancel` on stdin stops it. The spend must be built with the returned `tx` fields: the signature hashes commit to them.
 
 ## Library
 
-`boli_solver::search::{Job, Options, Template, solve}`: `solve(&job, &options, &cancel_flag, &progress_callback) -> Result<Solved, SolveError>`.
+`kruskal_solver::search::{Job, Options, Template, solve}`: `solve(&job, &options, &cancel_flag, &progress_callback) -> Result<Solved, SolveError>`.
 
 ## Tests
 
-`cargo test --release` runs unit, property and paper-table checks. `BOLI_BITCOIN_WSL=/path/in/wsl/bitcoind` (or `BOLI_BITCOIN_DIR`) additionally runs the consensus tests against Bitcoin Core regtest. `tests/vectors.rs` checks the known-answer vectors in `vectors/lock.json`.
+`cargo test --release` runs unit, property and paper-table checks. `KRUSKAL_BITCOIN_WSL=/path/in/wsl/bitcoind` (or `KRUSKAL_BITCOIN_DIR`) additionally runs the consensus tests against Bitcoin Core regtest. `tests/vectors.rs` checks the known-answer vectors in `vectors/lock.json`.
 
 ## Prior art and attribution
 
@@ -46,4 +46,4 @@ This solver is an independent implementation written from the text of the paper,
 
 ## Stand-alone repository
 
-This crate is also published on its own at https://github.com/bolitechnology/bitcoin-vault. `node tools/make-bitcoin-vault.ts <out-dir>` (from the repository root) writes that tree from this directory and from `standalone/`, which holds its README, documents and scripts.
+This crate is also published on its own at https://github.com/kruskalsystems/bitcoin-vault. `node tools/make-bitcoin-vault.ts <out-dir>` (from the repository root) writes that tree from this directory and from `standalone/`, which holds its README, documents and scripts.

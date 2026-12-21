@@ -1,4 +1,4 @@
-# Boli kernel
+# Kruskal kernel
 
 An open kernel for verifiable evidence of what a system approved and signed, with signature agility from Ed25519 to post-quantum schemes: a specification, conformance vectors, a small verifier in Rust and WebAssembly, a trusted view, attestation verifiers, a measured runtime, and chain bindings for one-time and post-quantum keys.
 
@@ -31,12 +31,12 @@ Chain bindings for one-time and post-quantum keys:
 
 | Path | What it is |
 |---|---|
-| `solver/`, `src/bitcoin/` | Bitcoin: an independent, clean-room solver for a P2WSH introspection-signature lock described in a published paper, and its TypeScript side. See `solver/NOTICE`. Also published stand-alone, for Bitcoin developers, at https://github.com/bolitechnology/bitcoin-vault: that repository is generated from this one by `node tools/make-bitcoin-vault.ts <out-dir>`, and this one is the source. |
+| `solver/`, `src/bitcoin/` | Bitcoin: an independent, clean-room solver for a P2WSH introspection-signature lock described in a published paper, and its TypeScript side. See `solver/NOTICE`. Also published stand-alone, for Bitcoin developers, at https://github.com/kruskalsystems/bitcoin-vault: that repository is generated from this one by `node tools/make-bitcoin-vault.ts <out-dir>`, and this one is the source. |
 | `contracts/pq-account/` | EVM: a one-time-key account (ERC-4337) with an on-chain WOTS+ verifier. |
 | `contracts/pq-solana-vault/` | Solana: a one-time-key vault program. |
 | `src/chains/registry.ts` | The test-network registry. |
 
-`finance/` is Boli's open finance layer, a separate part built on the kernel: the evidence SDK, clear-signing
+`finance/` is Kruskal's open finance layer, a separate part built on the kernel: the evidence SDK, clear-signing
 descriptors and decoders, and the Solana binding in TypeScript. The kernel imports nothing from it. See
 `finance/README.md`.
 
@@ -47,7 +47,7 @@ compiler. The optional steps also need Foundry (contracts), podman (release buil
 targets `wasm32-unknown-unknown` and `x86_64-unknown-linux-musl`, `wasm-tools`, `swtpm` and `tpm2-tools`.
 
 ```sh
-git clone https://github.com/bolitechnology/kernel.git && cd kernel
+git clone https://github.com/kruskalsystems/kernel.git && cd kernel
 
 node tools/check-vectors.mjs                  # the suite is well formed
 cargo test --locked -p evidence-verifier-core # the Rust verifier against every vector, plus robustness tests
@@ -79,7 +79,7 @@ tools/bench-costs/run.sh
 
 ```sh
 npm ci && npm run sdk:build
-node finance/sdk/bin/boli-verify.mjs finance/sdk/examples/bundle.json
+node finance/sdk/bin/kruskal-verify.mjs finance/sdk/examples/bundle.json
 ```
 
 The command reads a bundle or export file, checks every receipt signature, key rotation and the audit chain, and
@@ -103,8 +103,8 @@ The kernel's identifiers carry no brand. Formats and wire names:
 Version 1 stays readable. Verifiers accept `boli-evidence-v1` exports and `boli-runtime-attestation/1` documents
 (measurement prefix `boli-runtime-measurement/1`), so evidence issued under them keeps verifying. Nothing is written
 under those names, and the vector suites `export`, `export-checkpoint` and the fixture `attestation-swtpm-v1.json`
-hold them in place. Names under `finance/` and in the chain bindings (`@boli/evidence-sdk`, `boli-solver`, the
-on-chain domain strings) are Boli's own.
+hold them in place. Names under `finance/` and in the chain bindings (`@kruskal/evidence-sdk`, `kruskal-solver`, the
+on-chain domain strings) are Kruskal's own.
 
 ## Chain coverage
 
@@ -116,7 +116,7 @@ Where each binding has run. Test funds only, no mainnet.
 | EVM (`contracts/pq-account/`) | anvil with the ERC-4337 reference EntryPoint: full flow | Tempo testnet (Moderato, chain id 42431): full flow. Not run on Ethereum Sepolia |
 | Solana (`contracts/pq-solana-vault/`) | `solana-test-validator`: full flow | Solana devnet: full flow, program `4ja34PTWjgskgob15qMy12EQywP75ZRpMgENKjDyrMHr` |
 
-Measured costs of the public test-network runs (7 December 2026, two runs each, receipts at https://boli.technology/proof/):
+Measured costs of the public test-network runs (7 December 2026, two runs each, receipts at https://kruskal.systems/proof/):
 Solana devnet spends used 396,766 to 449,578 compute units (four spends); on Tempo's EVM testnet a payment used
 1.09 to 1.39 million gas and creating the account 9.46 to 9.59 million.
 
@@ -125,7 +125,7 @@ far used a software TPM.
 
 ## Not included
 
-Three parts of the Solana and EVM tooling are not in this repository, because they are tied to Boli's commercial
+Three parts of the Solana and EVM tooling are not in this repository, because they are tied to Kruskal's commercial
 policy engine: the Solana recovery-key flow, the vector runner that uses it, and the reader for the Ethereum
 clear-signing descriptor format (ERC 7730). The hosted service, its policy engine and its dashboard are commercial
 and are not here. No package is published to a registry from this repository yet.
@@ -142,4 +142,4 @@ and are not here. No package is published to a registry from this repository yet
 ## Licence
 
 Licensed under either of the Apache License, Version 2.0 (`LICENSE-APACHE`) or the MIT license (`LICENSE-MIT`),
-at your option. Copyright Boli and contributors. See `NOTICE` for third-party material.
+at your option. Copyright Kruskal and contributors. See `NOTICE` for third-party material.

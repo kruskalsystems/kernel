@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 # Runs the single-thread ablation (one logical core, BelowNormal priority) and the thread-scaling runs. Output: JSON lines.
 param([string]$Level = "segwit-80", [long]$Trials = 16777216, [int]$Reps = 3, [string]$Out = "rates.jsonl")
-$hard = "target\release\boli-solver.exe"; $soft = "target-soft\release\boli-solver.exe"
+$hard = "target\release\kruskal-solver.exe"; $soft = "target-soft\release\kruskal-solver.exe"
 function Run($exe, $mask, $argline) {
   $p = Start-Process -FilePath $exe -ArgumentList $argline -PassThru -NoNewWindow -RedirectStandardOutput "$env:TEMP\bs.out"
   $p.PriorityClass = 'BelowNormal'; try { $p.ProcessorAffinity = [IntPtr]$mask } catch {}

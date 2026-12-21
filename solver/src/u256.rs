@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //! 256-bit unsigned integers as four big-endian 64-bit limbs (index 0 is the most significant), and arithmetic modulo
 //! the secp256k1 group order q. These are public values (digests, committed scalars), so none of this needs to be
 //! constant time. It is the arithmetic of the distance predicate, not a cryptographic primitive.

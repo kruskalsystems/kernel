@@ -6,15 +6,15 @@ Bitcoin Core decides. A change to the script, the witness or the search is corre
 Bitcoin Core on regtest still accepts and mines the spend and still refuses the changed variants.
 
 1. If the change alters the lock or the spend, regenerate `vectors/lock.json`
-   (`BOLI_WRITE_VECTORS=1 cargo test --release --test vectors`) and say why in the pull request.
+   (`KRUSKAL_WRITE_VECTORS=1 cargo test --release --test vectors`) and say why in the pull request.
 2. Update `docs/CONSTRUCTION.md` if the behaviour it describes changes.
-3. A performance change comes with before and after rates from `boli-solver rate` on named hardware.
+3. A performance change comes with before and after rates from `kruskal-solver rate` on named hardware.
 
 ## Checks to run
 
 ```sh
 cargo test --release --locked                                          # unit, property, paper-table, vectors
-BOLI_BITCOIN_DIR=/path/to/bitcoin/bin cargo test --release --locked --test regtest -- --nocapture
+KRUSKAL_BITCOIN_DIR=/path/to/bitcoin/bin cargo test --release --locked --test regtest -- --nocapture
 cargo test --release --locked --features gpu --test gpu                # if you touched the GPU backend
 ```
 
@@ -29,7 +29,7 @@ other hardware and on public test networks, and independent review of the parame
 
 ## Where the source lives
 
-This repository is generated from the `solver/` directory of https://github.com/bolitechnology/kernel by
+This repository is generated from the `solver/` directory of https://github.com/kruskalsystems/kernel by
 `tools/make-bitcoin-vault.ts` there. Pull requests are welcome here; accepted changes are applied in the kernel
 repository and regenerated, so the two stay identical.
 

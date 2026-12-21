@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// The owned solver as a SolverPort: runs the `boli-solver` binary (solver/ in this repository, a clean-room Rust
+// The owned solver as a SolverPort: runs the `kruskal-solver` binary (solver/ in this repository, a clean-room Rust
 // implementation of the P2WSH introspection-signature search) as a child process. The request goes in as a JSON file, the
 // witness comes back on stdout, progress is JSON lines on stderr, and cancel is the AbortSignal (a "cancel" line on the
-// child's stdin, then a kill). The key file is the customer-side signer's secret: it never reaches Boli's servers.
+// child's stdin, then a kill). The key file is the customer-side signer's secret: it never reaches Kruskal's servers.
 
 import { spawn, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -11,13 +11,13 @@ import { join } from "node:path";
 import type { SolverPort, SolverResult, SpendTemplate } from "./solver.ts";
 
 export interface CliSolverOptions {
-  /** Path to the boli-solver binary. */
+  /** Path to the kruskal-solver binary. */
   binary: string;
-  /** Path to the vault's key file (made by `boli-solver keygen`). */
+  /** Path to the vault's key file (made by `kruskal-solver keygen`). */
   keysFile: string;
   threads?: number;
   seed?: number;
-  /** Search on an OpenCL GPU (the binary must be built with `--features gpu`). `device` is the index `boli-solver devices` lists. */
+  /** Search on an OpenCL GPU (the binary must be built with `--features gpu`). `device` is the index `kruskal-solver devices` lists. */
   gpu?: { device?: number; batchLog2?: number; pauseMs?: number };
   /** Called with {trials, elapsed_ms, rate} about every 250 ms while searching. */
   onProgress?: (p: { trials: number; elapsed_ms: number; rate: number }) => void;
@@ -25,7 +25,7 @@ export interface CliSolverOptions {
 }
 
 export class CliSolver implements SolverPort {
-  readonly id = "boli-solver (clean-room, paper-derived)";
+  readonly id = "kruskal-solver (clean-room, paper-derived)";
   private readonly o: CliSolverOptions;
   constructor(o: CliSolverOptions) { this.o = o; }
 
@@ -33,13 +33,13 @@ export class CliSolver implements SolverPort {
   address(): { witnessScript: string; scriptPubKey: string; scriptBytes: number } {
     const r = spawnSync(this.o.binary, ["address", "--keys", this.o.keysFile], { encoding: "utf8" });
     const j = JSON.parse(r.stdout || "{}");
-    if (!j.ok) throw new Error(`boli-solver address failed: ${j.reason ?? r.stderr}`);
+    if (!j.ok) throw new Error(`kruskal-solver address failed: ${j.reason ?? r.stderr}`);
     return { witnessScript: j.witness_script, scriptPubKey: j.script_pub_key, scriptBytes: j.script_bytes };
   }
   witnessScript(): string { return this.address().witnessScript; }
 
   solve(t: SpendTemplate, bitLevel: string): Promise<SolverResult> {
-    const dir = mkdtempSync(join(tmpdir(), "boli-solver-"));
+    const dir = mkdtempSync(join(tmpdir(), "kruskal-solver-"));
     const reqPath = join(dir, "request.json");
     writeFileSync(reqPath, JSON.stringify({
       inputs: t.inputs.map((i) => ({ txid: i.txid, vout: i.vout, value_sats: Number(i.valueSats) })),

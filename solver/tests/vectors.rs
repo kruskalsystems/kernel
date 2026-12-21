@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //! Known-answer vectors for the lock (`vectors/lock.json`). For seeded keys at every level: the witness script's size,
 //! counted operations, SHA-256 and P2WSH scriptPubKey. At the debug levels also the spend the one-thread search finds
 //! for a fixed template: nonce, trial count, witness item count and the SHA-256 of the serialized transaction.
 //! A second implementation that reproduces this file builds the same lock and the same spend.
-//! `BOLI_WRITE_VECTORS=1 cargo test --release --test vectors` rewrites the file.
+//! `KRUSKAL_WRITE_VECTORS=1 cargo test --release --test vectors` rewrites the file.
 
-use boli_solver::keys::Keys;
-use boli_solver::params::Params;
-use boli_solver::script;
-use boli_solver::search::*;
-use boli_solver::sighash::sha256;
+use kruskal_solver::keys::Keys;
+use kruskal_solver::params::Params;
+use kruskal_solver::script;
+use kruskal_solver::search::*;
+use kruskal_solver::sighash::sha256;
 use serde_json::{json, Value};
 use std::sync::atomic::AtomicBool;
 
@@ -59,7 +59,7 @@ fn compute() -> Value {
 fn lock_vectors_reproduce() {
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/vectors/lock.json");
     let got = compute();
-    if std::env::var("BOLI_WRITE_VECTORS").is_ok() {
+    if std::env::var("KRUSKAL_WRITE_VECTORS").is_ok() {
         std::fs::create_dir_all(concat!(env!("CARGO_MANIFEST_DIR"), "/vectors")).unwrap();
         std::fs::write(path, serde_json::to_string_pretty(&got).unwrap() + "\n").unwrap();
     }

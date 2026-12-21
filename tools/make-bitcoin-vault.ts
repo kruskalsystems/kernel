@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //
-// Writes the stand-alone Bitcoin tree, published as https://github.com/bolitechnology/bitcoin-vault, from this
+// Writes the stand-alone Bitcoin tree, published as https://github.com/kruskalsystems/bitcoin-vault, from this
 // repository. This repository is the source: change the solver or the files under solver/standalone/ here, run
 // this tool, and commit the result there. Nothing is edited by hand in the stand-alone repository.
 //

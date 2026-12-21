@@ -1,5 +1,5 @@
 [package]
-name = "boli-solver"
+name = "kruskal-solver"
 version = "0.1.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
@@ -7,11 +7,11 @@ description = "Clean-room solver for the P2WSH introspection-signature lock, bui
 publish = false
 
 [lib]
-name = "boli_solver"
+name = "kruskal_solver"
 path = "src/lib.rs"
 
 [[bin]]
-name = "boli-solver"
+name = "kruskal-solver"
 path = "src/main.rs"
 
 [dependencies]

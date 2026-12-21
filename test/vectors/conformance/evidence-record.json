@@ -11286,7 +11286,7 @@
   {
    "id": "er-public-tsa-renewed",
    "category": "valid",
-   "description": "stamped three times by a public time-stamp authority (timestamp.digicert.com) on the day the vectors were made: initial, timestamp renewal, SHA-512 hash-tree renewal; the authority's root is pinned; the authority has no relation to Boli",
+   "description": "stamped three times by a public time-stamp authority (timestamp.digicert.com) on the day the vectors were made: initial, timestamp renewal, SHA-512 hash-tree renewal; the authority's root is pinned; the authority has no relation to Kruskal",
    "requires": [
     "evidence-record",
     "rfc3161"

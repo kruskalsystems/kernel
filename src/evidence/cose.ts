@@ -12,7 +12,7 @@ import { cborEncode, Tagged } from "../../common/cbor.ts";
 
 export const COSE_ALG_EDDSA = -8;
 export const COSE_SIGN1_TAG = 18;
-export const STATEMENT_CONTENT_TYPE = "application/vnd.boli.evidence-manifest+json";
+export const STATEMENT_CONTENT_TYPE = "application/vnd.kruskal.evidence-manifest+json";
 
 /** The bytes a COSE_Sign1 signature covers (RFC 9052 section 4.4), with no external data. */
 export function sigStructure(protectedBytes: Uint8Array, payload: Uint8Array): Buffer {

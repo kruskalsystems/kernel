@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// A typed client for the evidence routes of Boli, and the offline verifier. Test mode:
+// A typed client for the evidence routes of Kruskal, and the offline verifier. Test mode:
 // nothing moves money. Uses the global fetch of Node 22.
 
 export {
@@ -20,7 +20,7 @@ export interface ClientOptions {
 }
 
 /** An answer with a status of 400 or more, as problem details. */
-export class BoliError extends Error {
+export class KruskalError extends Error {
   readonly status: number;
   readonly code: string;
   readonly problem: Record<string, unknown>;
@@ -67,7 +67,7 @@ export interface DecisionOutcome {
 export interface DelegationView { id: string; log_id: string; agent_id: string; owner_id: string; policy: Record<string, unknown>; revoked: boolean; test_mode: boolean }
 export interface InventoryItem { id: string; kind: "wallet" | "account" | "signing_key" | "webhook_key" | "other"; chain?: string; scheme: string; public_key_exposed?: boolean; scheme_changeable?: boolean; weight?: number }
 
-export class BoliEvidenceClient {
+export class KruskalEvidenceClient {
   private readonly base: string;
   private readonly key: string;
   private readonly doFetch: typeof fetch;
@@ -85,7 +85,7 @@ export class BoliEvidenceClient {
     });
     const text = await res.text();
     const json = text === "" ? {} : JSON.parse(text);
-    if (res.status >= 400) throw new BoliError(res.status, json);
+    if (res.status >= 400) throw new KruskalError(res.status, json);
     return json as T;
   }
 
@@ -121,7 +121,7 @@ export class BoliEvidenceClient {
   listClearSigningDescriptors(): Promise<{ data: Record<string, unknown>[]; schema_version: string; pinned_commit: string }> { return this.call("GET", "/evidence/clear-signing/descriptors"); }
   assess(inventory: InventoryItem[]): Promise<{ total: number; classical_only: number; hybrid_or_post_quantum: number; findings: Record<string, unknown>[]; note: string }> { return this.call("POST", "/evidence/assessments", { inventory }); }
 
-  // One-time and stateful keys: the state ledger. Boli holds no secret; the signer keeps the key and attests its own state.
+  // One-time and stateful keys: the state ledger. Kruskal holds no secret; the signer keeps the key and attests its own state.
   registerStateKey(input: { key_id: string; scheme: string; uses?: number; public_key?: string; signer_key: AttesterKey }): Promise<StateKeyView> { return this.call("POST", "/evidence/state-keys", input); }
   listStateKeys(): Promise<{ data: StateKeyView[]; ledger_operator_key: AttesterKey }> { return this.call("GET", "/evidence/state-keys"); }
   getStateKey(keyId: string): Promise<StateKeyDetail> { return this.call("GET", `/evidence/state-keys/${keyId}`); }

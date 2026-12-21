@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //
 // Offline classification of Bitcoin outputs by quantum exposure. No network, no dependencies.
 import { createHash } from "node:crypto";
@@ -91,7 +91,7 @@ export const NOTES: Record<Kind, string> = {
   P2TR: "The output key (the tweaked public key) is in the output by design, so it is public from funding. A quantum attacker could in principle recover the key-path secret; only a script-path-only construction with an unspendable internal key changes this.",
   UNKNOWN: "Not a recognised standard output; no judgement is made.",
 };
-const VAULT_NOTE = "One-time hash-based vault (Boli form): only a script hash is on chain until the single spend, and the script holds no reusable key. Hash-only until spend. Once spent it is revealed and must never be funded again.";
+const VAULT_NOTE = "One-time hash-based vault (Kruskal form): only a script hash is on chain until the single spend, and the script holds no reusable key. Hash-only until spend. Once spent it is revealed and must never be funded again.";
 
 export function audit(input: string, flags: Partial<Flags> = {}): Result {
   const f: Flags = { spentBefore: !!flags.spentBefore, boliVault: !!flags.boliVault };
@@ -130,7 +130,7 @@ export function table(rs: Result[]): string {
   const w = rows[0].map((_, i) => Math.max(...rows.map((r) => r[i].length)));
   const t = rows.map((r) => r.map((c, i) => c.padEnd(w[i])).join("  ").trimEnd()).join("\n");
   const seen = new Map<string, string>();
-  for (const r of rs) if (r.exposure !== "INVALID") seen.set(r.kind + (r.flags.boliVault && r.kind === "P2WSH" ? " (Boli vault)" : ""), r.note);
+  for (const r of rs) if (r.exposure !== "INVALID") seen.set(r.kind + (r.flags.boliVault && r.kind === "P2WSH" ? " (Kruskal vault)" : ""), r.note);
   for (const r of rs) if (r.exposure === "INVALID") seen.set("INVALID", r.note);
   return t + "\n\nRisk notes:\n" + [...seen].map(([k, v]) => "- " + k + ": " + v).join("\n") +
     "\n\nLimits: address-only analysis cannot see spend history, and a spend of an exposed or revealed key is open to a mempool race.";

@@ -73,14 +73,14 @@ The kernel (`src/gpu_kernel.cl`) computes, per trial, the top 64 bits of the fir
 host prepares, and applies a slightly wide position-1 test: a bitmap on the top 16 bits, then a binary search. It
 never misses a hit; every report is checked again exactly on the CPU, and the full check then runs as in the CPU
 solver. Settings: 2^26 trials per dispatch; the regtest runs used a 2 ms pause between dispatches
-(`BOLI_GPU_PAUSE_MS=2`) to share the card.
+(`KRUSKAL_GPU_PAUSE_MS=2`) to share the card.
 
 Correctness (`cargo test --release --features gpu --test gpu`, 6 tests): over fixed trial ranges at the debug levels
 and at the three paper levels the kernel reports exactly the hits the CPU path finds, including at the end of a
 locktime span; more reports than the buffer holds are split, not lost; the GPU search and the one-thread CPU search
 find the same nonce for the same seed; the trial limit and cancel are honoured.
 
-Rate (`boli-solver rate --gpu --trials 8589934592`, 2^33 trials per run):
+Rate (`kruskal-solver rate --gpu --trials 8589934592`, 2^33 trials per run):
 
 | Level | Runs (seconds) | Trials/s |
 |---|---|---|
@@ -127,9 +127,9 @@ cargo build --release --locked
 cargo build --release --locked --features soft-sha --target-dir target-soft
 cargo build --release --locked --features gpu
 cargo test --release --locked --features gpu --test gpu
-target/release/boli-solver rate --level segwit-88 --trials 8589934592 --gpu
-BOLI_BITCOIN_DIR=/path/to/bitcoin/bin cargo test --release --locked --test regtest -- --nocapture
-BOLI_BITCOIN_DIR=/path/to/bitcoin/bin cargo test --release --locked --features gpu --test regtest -- --ignored --nocapture regtest_accepts_88_bit_spend_gpu
+target/release/kruskal-solver rate --level segwit-88 --trials 8589934592 --gpu
+KRUSKAL_BITCOIN_DIR=/path/to/bitcoin/bin cargo test --release --locked --test regtest -- --nocapture
+KRUSKAL_BITCOIN_DIR=/path/to/bitcoin/bin cargo test --release --locked --features gpu --test regtest -- --ignored --nocapture regtest_accepts_88_bit_spend_gpu
 powershell -File bench/run-rates.ps1 -Trials 2097152 -Reps 3      # Windows: one-thread ablation and thread scaling
 powershell -File bench/run-distribution.ps1                       # Windows: solve-time distributions
 ```

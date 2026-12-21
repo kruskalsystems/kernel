@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! Boli one-time-key vault for Solana. Test mode, unaudited, not for funds of value.
+//! Kruskal one-time-key vault for Solana. Test mode, unaudited, not for funds of value.
 //!
 //! A vault is a program-derived account that holds lamports and names one current WOTS+ public key
 //! (`wots-plus-sha2-256`, RFC 8391 section 3.1). A spend carries the key, a signature by that key over the exact

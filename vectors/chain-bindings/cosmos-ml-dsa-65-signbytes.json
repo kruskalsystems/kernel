@@ -6,7 +6,7 @@
  "vectors": [
   {
    "id": "cosmos-synth-0",
-   "description": "SYNTHETIC Boli-side envelope, not a Cosmos SignDoc",
+   "description": "SYNTHETIC Kruskal-side envelope, not a Cosmos SignDoc",
    "envelope": {
     "chain_id": "synthetic-1",
     "account_number": 7,
@@ -27,7 +27,7 @@
   },
   {
    "id": "cosmos-synth-1",
-   "description": "SYNTHETIC Boli-side envelope, not a Cosmos SignDoc",
+   "description": "SYNTHETIC Kruskal-side envelope, not a Cosmos SignDoc",
    "envelope": {
     "chain_id": "synthetic-1",
     "account_number": 7,

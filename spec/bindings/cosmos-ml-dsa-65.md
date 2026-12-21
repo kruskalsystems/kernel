@@ -6,16 +6,16 @@ and have not been checked against source or release notes. Nothing marked VERIFY
 
 ## 1. Scheme
 
-Boli scheme `ml-dsa-65` (FIPS 204, pure mode, empty context unless stated; public key 1952 bytes, signature 3309
+Kruskal scheme `ml-dsa-65` (FIPS 204, pure mode, empty context unless stated; public key 1952 bytes, signature 3309
 bytes; see `src/signer/auth-schemes.json`). Verification venue today: `offline-verifier`, `native`. A Cosmos
 binding adds a venue (proposed id `cosmos-native`) only after the chain verifies the key type itself.
 
 ## 2. Key type on chain
 
 - Whether SDK v0.55 ships an ML-DSA-65 `PubKey` type, and its proto type URL: VERIFY.
-- Whether it is accepted for account keys, validator consensus keys, or both: VERIFY. Boli needs account keys only.
+- Whether it is accepted for account keys, validator consensus keys, or both: VERIFY. Kruskal needs account keys only.
 - Which ML-DSA parameter sets, and whether the context string is empty or chain-defined: VERIFY. If the chain
-  fixes a non-empty context, Boli passes it as `context` to `verifySignature` (supported; see vectors/README.md).
+  fixes a non-empty context, Kruskal passes it as `context` to `verifySignature` (supported; see vectors/README.md).
 - Public key encoding on chain (raw 1952 bytes or wrapped in `Any`): VERIFY.
 
 ## 3. Address derivation
@@ -31,7 +31,7 @@ derived wrongly would receive funds nobody can spend. Until confirmed, the bindi
   chain id, account number). Whether a post-quantum key may use DIRECT, and whether sign modes changed in v0.55: VERIFY.
 - Whether the chain verifies the signature over the SignDoc bytes themselves or over a pre-hash: VERIFY.
 - The synthetic envelope in `vectors/chain-bindings/cosmos-ml-dsa-65-signbytes.json` is NOT a SignDoc. It
-  exercises the Boli side only: canonical JSON of {chain_id, account_number, sequence, body_sha256,
+  exercises the Kruskal side only: canonical JSON of {chain_id, account_number, sequence, body_sha256,
   authority_sha256}, signed with context `boli-cosmos-signbytes-v1`. Replace it with real SignDoc vectors once the
   format is verified.
 
@@ -40,13 +40,13 @@ derived wrongly would receive funds nobody can spend. Until confirmed, the bindi
 - Authority: the signed policy decision (spec/SPEC.md) is hashed (`authority_sha256`) and the hash is carried in
   the transaction memo or a body extension field. Memo size limit, and whether the target chain accepts a
   non-critical extension option: VERIFY.
-- Receipt: after inclusion the Boli receipt records chain id, tx hash, height and the sign-bytes digest, and is
+- Receipt: after inclusion the Kruskal receipt records chain id, tx hash, height and the sign-bytes digest, and is
   verified offline by the standard receipt verifier. The receipt is not stored on chain.
 - Policy refuses a scheme whose venue list lacks `cosmos-native` for this chain (same rule as the Solana binding).
 
 ## 6. Verified where
 
-| Check | On chain | Off chain (Boli) |
+| Check | On chain | Off chain (Kruskal) |
 |---|---|---|
 | ML-DSA-65 signature over sign bytes | yes, if the key type is native (VERIFY) | yes, `verifySignature` |
 | Account number, sequence, chain id (replay) | yes, ante handler (SDK convention) | pre-sign simulation |

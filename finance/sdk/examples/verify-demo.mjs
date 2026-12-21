@@ -2,7 +2,7 @@
 // Offline verification with the published package: no network, no account.
 //   node examples/verify-demo.mjs
 import { readFileSync } from "node:fs";
-import { verifyEvidenceBundle } from "@boli/evidence-sdk";
+import { verifyEvidenceBundle } from "@kruskal/evidence-sdk";
 
 const bundle = JSON.parse(readFileSync(new URL("./bundle.json", import.meta.url), "utf8"));
 const good = verifyEvidenceBundle(bundle);

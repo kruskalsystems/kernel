@@ -13,7 +13,7 @@
 // policy and the SHA-256 of the data. A signature made under one policy is useless under
 // another, and a quorum can be re-checked from a receipt that carries only the data's hash.
 //
-// Boli holds none of these keys. No cryptographic primitive is written here.
+// Kruskal holds none of these keys. No cryptographic primitive is written here.
 
 import { createHash } from "node:crypto";
 import { canonicalJson } from "../../../common/canonical.ts";
@@ -82,7 +82,7 @@ export function quorumMessage(policy: QuorumPolicy, dataSha256: string): Uint8Ar
   return new TextEncoder().encode(`${QUORUM_VERSION}\n${quorumPolicyHash(policy)}\n${dataSha256}`);
 }
 
-/** One signer's part. `sign` is the signer's own key; it never comes near Boli. */
+/** One signer's part. `sign` is the signer's own key; it never comes near Kruskal. */
 export function quorumSign(policy: QuorumPolicy, data: Uint8Array, signerId: string, sign: (bytes: Uint8Array) => string): { signer: string; signature: string } {
   if (!wellFormed(policy) || !policy.signers.some((s) => s.id === signerId)) throw new Error("quorum: signer is not in the policy");
   return { signer: signerId, signature: sign(quorumMessage(policy, sha256Hex(data))) };

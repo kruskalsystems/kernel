@@ -5,7 +5,7 @@ Algorand documentation before any code depends on it.
 
 ## 1. Scheme
 
-Falcon-1024 (FN-DSA is the standardisation name; final FIPS number: VERIFY). Boli has no Falcon scheme:
+Falcon-1024 (FN-DSA is the standardisation name; final FIPS number: VERIFY). Kruskal has no Falcon scheme:
 `src/signer/schemes.ts` has none and package.json has no vetted Falcon dependency (`@noble/post-quantum` 0.7.1
 covers ML-DSA and SLH-DSA, not Falcon).
 
@@ -23,7 +23,7 @@ reference implementation. Do not hand-write Falcon.
 ## 3. State proofs (VERIFY)
 
 Algorand state proofs use Falcon-based signatures from participation keys to certify block commitments to other
-chains. Boli does not sign state proofs. A receipt could be anchored by a light client that trusts a state proof;
+chains. Kruskal does not sign state proofs. A receipt could be anchored by a light client that trusts a state proof;
 whether that is useful here, and the proof format: VERIFY.
 
 ## 4. Sign bytes, authority, receipt

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// The test networks Boli can read and simulate against. Each entry names the chain id the node
+// The test networks Kruskal can read and simulate against. Each entry names the chain id the node
 // must report, the native symbol, a public RPC address (a suggestion: no node is used unless the
 // operator chooses it, because a node sees every transaction it is asked about) and the USDC
 // test token from the issuer's own documentation (developers.circle.com, read 6 Dec 2026).
@@ -20,9 +20,9 @@ export const CHAINS: Record<ChainKey, Chain> = {
 
 export const EVM_CHAINS = Object.values(CHAINS).filter((c): c is EvmChain => c.kind === "evm");
 
-/** The node for a chain: `BOLI_RPC_<KEY>` (key upper-cased, dashes to underscores), or null. The public address is used only when `usePublic` is set. */
+/** The node for a chain: `KRUSKAL_RPC_<KEY>` (key upper-cased, dashes to underscores), or null. The public address is used only when `usePublic` is set. */
 export function rpcFor(chain: Chain, env: Record<string, string | undefined> = process.env, usePublic = false): string | null {
-  const v = env[`BOLI_RPC_${chain.key.toUpperCase().replace(/-/g, "_")}`];
+  const v = env[`KRUSKAL_RPC_${chain.key.toUpperCase().replace(/-/g, "_")}`];
   if (v) return v;
   return usePublic ? chain.publicRpc : null;
 }

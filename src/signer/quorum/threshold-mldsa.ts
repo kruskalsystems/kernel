@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Experimental: threshold ML-DSA-65 on the customer's side. Boli holds no share.
+// Experimental: threshold ML-DSA-65 on the customer's side. Kruskal holds no share.
 //
 // t of n share holders together produce one ordinary FIPS 204 ML-DSA-65 signature, so the
 // verifier, the receipt format and the scheme registry are unchanged: the scheme id stays

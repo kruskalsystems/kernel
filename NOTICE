@@ -1,6 +1,6 @@
-Boli kernel: evidence specification, conformance vectors, verifier, trusted view, attestation verifiers,
+Kruskal kernel: evidence specification, conformance vectors, verifier, trusted view, attestation verifiers,
 measured runtime, post-quantum bindings and release tooling
-Copyright 2026 Boli and contributors
+Copyright 2026 Kruskal and contributors
 
 Licence
 -------
@@ -25,7 +25,7 @@ or conditions.
 
 Contributors
 ------------
-This kernel is developed by Boli and its contributors. A contributor holds no ownership of Boli or of this kernel
+This kernel is developed by Kruskal and its contributors. A contributor holds no ownership of Kruskal or of this kernel
 beyond the copyright in its own contributions, which are licensed as above.
 
 Third-party code
@@ -62,5 +62,5 @@ of the reference implementation is in this repository.
 
 Trademarks
 ----------
-Neither licence grants permission to use the Boli name or marks, or those of any contributor or of products
+Neither licence grants permission to use the Kruskal name or marks, or those of any contributor or of products
 built on this kernel.

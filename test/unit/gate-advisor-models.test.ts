@@ -152,6 +152,6 @@ test("platform client: bearer key from env or option, correct paths, key never i
   await c.forecast({ model: "chronos-3-small", history: [1, 2], horizon: 1, quantiles: [0.05], frequency_seconds: 60 });
   assert.equal(calls[0]!.url, "https://platform.tenzro.xyz/v1/forecasts"); assert.equal((calls[0]!.init.headers as Record<string, string>).authorization, "Bearer " + secret); assert.equal(calls[0]!.init.method, "POST");
   await assert.rejects(() => c.embed("embeddinggemma-2", ["a"]), (e: Error) => { assert.ok(!e.message.includes(secret)); assert.match(e.message, /403/); return true; });
-  const saved = process.env.BOLI_TZL_KEY; delete process.env.BOLI_TZL_KEY;
-  try { assert.throws(() => new PlatformClient({ fetch: f }), /BOLI_TZL_KEY/); process.env.BOLI_TZL_KEY = secret; assert.ok(new PlatformClient({ fetch: f })); } finally { if (saved === undefined) delete process.env.BOLI_TZL_KEY; else process.env.BOLI_TZL_KEY = saved; }
+  const saved = process.env.KRUSKAL_TZL_KEY; delete process.env.KRUSKAL_TZL_KEY;
+  try { assert.throws(() => new PlatformClient({ fetch: f }), /KRUSKAL_TZL_KEY/); process.env.KRUSKAL_TZL_KEY = secret; assert.ok(new PlatformClient({ fetch: f })); } finally { if (saved === undefined) delete process.env.KRUSKAL_TZL_KEY; else process.env.KRUSKAL_TZL_KEY = saved; }
 });

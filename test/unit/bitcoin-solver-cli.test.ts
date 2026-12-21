@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// The owned solver against Bitcoin Core regtest, through the SolverPort. Skipped unless BOLI_SOLVER_BIN names the built
-// boli-solver binary and a bitcoind is found (PATH, or BOLI_BITCOIND_WSL). Uses the 64-bit debug level so it finishes in
+// The owned solver against Bitcoin Core regtest, through the SolverPort. Skipped unless KRUSKAL_SOLVER_BIN names the built
+// kruskal-solver binary and a bitcoind is found (PATH, or KRUSKAL_BITCOIND_WSL). Uses the 64-bit debug level so it finishes in
 // seconds; the 80-bit run is not part of this test. Regtest coins only.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -12,9 +12,9 @@ import { RegtestNode, dryRun, findBitcoind } from "../../src/bitcoin/regtest.ts"
 import { CliSolver } from "../../src/bitcoin/solver-cli.ts";
 import { buildTx } from "../../src/bitcoin/tx.ts";
 
-const bin = process.env["BOLI_SOLVER_BIN"];
+const bin = process.env["KRUSKAL_SOLVER_BIN"];
 const cmd = findBitcoind();
-const SKIP = !bin ? "BOLI_SOLVER_BIN not set: solver regtest test skipped" : !cmd ? "bitcoind not found: skipped" : false;
+const SKIP = !bin ? "KRUSKAL_SOLVER_BIN not set: solver regtest test skipped" : !cmd ? "bitcoind not found: skipped" : false;
 
 test("regtest: the owned solver's spend is accepted by consensus, mined, and tampering is rejected", { skip: SKIP, timeout: 300000 }, async () => {
   const keys = join(mkdtempSync(join(tmpdir(), "boli-keys-")), "keys.json");

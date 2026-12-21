@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //! Key material of a vault: the N committed scalars, and the owner's ordinary ECDSA key (paper Sections 5.2.1, 6.1, 8.3).
 
 use crate::params::{l_of, Params};

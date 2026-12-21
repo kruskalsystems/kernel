@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //! GPU search backend (feature `gpu`, OpenCL). The device runs the per-trial work of the CPU path's hot loop: the two
 //! BIP143 digests z_0 and z_1 from precomputed midstates and a slightly wide position-1 test on their top 64 bits. Every
 //! trial it reports is repeated exactly on the CPU (`Table::hit`), and a real position-1 hit then takes the same slow path

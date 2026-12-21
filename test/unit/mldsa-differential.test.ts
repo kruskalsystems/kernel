@@ -24,7 +24,7 @@ const SETS = [
 const version = spawnSync("openssl", ["version"]);
 const algs = version.status === 0 ? spawnSync("openssl", ["list", "-signature-algorithms"]).stdout.toString() : "";
 const skip = !/ML-DSA-65/i.test(algs) ? "openssl 3.5+ with ML-DSA not available: differential test skipped" : false;
-const MESSAGES = Number(process.env["BOLI_DIFF_MESSAGES"] ?? 25);
+const MESSAGES = Number(process.env["KRUSKAL_DIFF_MESSAGES"] ?? 25);
 
 let nodeHas = true;
 try { generateKeyPairSync("ml-dsa-65" as never); } catch { nodeHas = false; }

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 // Search kernel for the P2WSH introspection-signature lock, written from the PQSB paper's description of a trial
 // (Sections 5.2.1, 5.2.4, 8.1) and from the CPU path in search.rs. One work item is one nLockTime value for a fixed
 // nSequence: it computes the top 64 bits of the BIP143 digests z_0 and z_1 (script contexts 0 and 1) from precomputed

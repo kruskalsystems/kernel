@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //! Command line for the solver. Results are JSON on stdout, progress is JSON lines on stderr, and a line "cancel" on stdin
 //! stops a running search.
 
-use boli_solver::keys::{KeyFile, Keys};
-use boli_solver::params::Params;
-use boli_solver::script;
-use boli_solver::search::*;
+use kruskal_solver::keys::{KeyFile, Keys};
+use kruskal_solver::params::Params;
+use kruskal_solver::script;
+use kruskal_solver::search::*;
 use clap::{Parser, Subcommand};
 use serde::Deserialize;
 use serde_json::json;
@@ -14,7 +14,7 @@ use std::io::BufRead;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 #[derive(Parser)]
-#[command(name = "boli-solver", version, about = "Clean-room solver for the P2WSH introspection-signature lock (experimental, regtest only)")]
+#[command(name = "kruskal-solver", version, about = "Clean-room solver for the P2WSH introspection-signature lock (experimental, regtest only)")]
 struct Cli { #[command(subcommand)] cmd: Cmd }
 
 #[derive(Subcommand)]
@@ -79,7 +79,7 @@ impl Gpu {
     #[cfg(feature = "gpu")]
     fn solve(&self, job: &Job, o: &Options, cancel: &AtomicBool, progress: &(dyn Fn(Progress) + Sync)) -> Result<Solved, SolveError> {
         if !self.on { return solve(job, o, cancel, progress); }
-        boli_solver::gpu::solve_gpu(job, o, &boli_solver::gpu::GpuOptions { device: self.device, batch_log2: self.batch_log2, pause_ms: self.pause_ms }, cancel, progress)
+        kruskal_solver::gpu::solve_gpu(job, o, &kruskal_solver::gpu::GpuOptions { device: self.device, batch_log2: self.batch_log2, pause_ms: self.pause_ms }, cancel, progress)
     }
     #[cfg(not(feature = "gpu"))]
     fn solve(&self, job: &Job, o: &Options, cancel: &AtomicBool, progress: &(dyn Fn(Progress) + Sync)) -> Result<Solved, SolveError> {
@@ -90,7 +90,7 @@ impl Gpu {
     fn name(&self) -> Option<String> {
         if !self.on { return None; }
         #[cfg(feature = "gpu")]
-        { return boli_solver::gpu::devices().ok().and_then(|d| d.get(self.device).cloned()); }
+        { return kruskal_solver::gpu::devices().ok().and_then(|d| d.get(self.device).cloned()); }
         #[cfg(not(feature = "gpu"))]
         { None }
     }
@@ -112,7 +112,7 @@ fn run(cli: Cli) -> Result<(), String> {
         Cmd::Address { keys } => {
             let (p, k) = load_keys(&keys)?;
             let s = script::build(&p, &k.commitments(), &k.ordinary_pubkey());
-            let h = boli_solver::sighash::sha256(&s.bytes);
+            let h = kruskal_solver::sighash::sha256(&s.bytes);
             println!("{}", json!({ "ok": true, "level": p.name, "witness_script": hex::encode(&s.bytes), "script_pub_key": format!("0020{}", hex::encode(h)), "script_bytes": s.bytes.len(), "counted_ops": script::count_ops(&s.bytes) }));
         }
         Cmd::Solve { keys, request, threads, seed, no_midstate, no_sorted, eager, max_trials, quiet, gpu, gpu_device, gpu_batch_log2, gpu_pause_ms } => {
@@ -133,8 +133,8 @@ fn run(cli: Cli) -> Result<(), String> {
                         "bit_level": job.params.name, "solver_ms": s.elapsed.as_millis() as u64, "trials": s.trials,
                         "tx": { "version": 2, "sequence": s.sequence, "locktime": s.locktime }, "tx_hex": s.tx_hex,
                         "solver": match gpu.name() {
-                            Some(d) => format!("boli-solver {} (clean-room, from the PQSB paper; OpenCL GPU: {d})", env!("CARGO_PKG_VERSION")),
-                            None => concat!("boli-solver ", env!("CARGO_PKG_VERSION"), " (clean-room, from the PQSB paper)").to_string(),
+                            Some(d) => format!("kruskal-solver {} (clean-room, from the PQSB paper; OpenCL GPU: {d})", env!("CARGO_PKG_VERSION")),
+                            None => concat!("kruskal-solver ", env!("CARGO_PKG_VERSION"), " (clean-room, from the PQSB paper)").to_string(),
                         },
                     })),
                     Err(e) => println!("{}", json!({ "ok": false, "reason": e.to_string() })),
@@ -178,7 +178,7 @@ fn run(cli: Cli) -> Result<(), String> {
         }
         Cmd::Devices => {
             #[cfg(feature = "gpu")]
-            println!("{}", json!({ "ok": true, "devices": boli_solver::gpu::devices()? }));
+            println!("{}", json!({ "ok": true, "devices": kruskal_solver::gpu::devices()? }));
             #[cfg(not(feature = "gpu"))]
             return Err("this binary was built without the gpu feature".into());
         }

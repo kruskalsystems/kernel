@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// A regtest dry run. Starts a throwaway bitcoind in regtest mode (from PATH, or inside WSL when BOLI_BITCOIND_WSL names
+// A regtest dry run. Starts a throwaway bitcoind in regtest mode (from PATH, or inside WSL when KRUSKAL_BITCOIND_WSL names
 // the binary there), funds a vault output, and asks the node whether the transaction a solver's witness would produce
 // is acceptable: fee, size and standardness via testmempoolaccept. Regtest coins only. With a MockSolver this checks the
 // shape and the limits of a spend, not any signature scheme.
@@ -16,9 +16,9 @@ export interface NodeCommand { argv: string[]; kind: "path" | "wsl"; dataDir: (n
 
 /** Finds a bitcoind; returns null when there is none, which is how tests decide to skip. */
 export function findBitcoind(): NodeCommand | null {
-  const wslBin = process.env["BOLI_BITCOIND_WSL"];
+  const wslBin = process.env["KRUSKAL_BITCOIND_WSL"];
   if (wslBin) {
-    try { execFileSync("wsl", ["-d", process.env["BOLI_WSL_DISTRO"] ?? "Ubuntu", "--", wslBin, "--version"], { stdio: "ignore", timeout: 30000 }); return { kind: "wsl", argv: ["wsl", "-d", process.env["BOLI_WSL_DISTRO"] ?? "Ubuntu", "--", wslBin], dataDir: (n) => `/tmp/${n}` }; } catch { return null; }
+    try { execFileSync("wsl", ["-d", process.env["KRUSKAL_WSL_DISTRO"] ?? "Ubuntu", "--", wslBin, "--version"], { stdio: "ignore", timeout: 30000 }); return { kind: "wsl", argv: ["wsl", "-d", process.env["KRUSKAL_WSL_DISTRO"] ?? "Ubuntu", "--", wslBin], dataDir: (n) => `/tmp/${n}` }; } catch { return null; }
   }
   try { execFileSync("bitcoind", ["--version"], { stdio: "ignore", timeout: 30000 }); return { kind: "path", argv: ["bitcoind"], dataDir: (n) => mkdtempSync(join(tmpdir(), n + "-")) }; } catch { return null; }
 }
@@ -33,7 +33,7 @@ export class RegtestNode {
 
   async start(): Promise<void> {
     const dir = this.cmd.dataDir(`boli-regtest-${process.pid}-${Date.now()}`);
-    const args = ["-regtest", "-server=1", "-listen=0", `-datadir=${dir}`, "-rpcuser=boli", "-rpcpassword=boli-regtest-only", `-rpcport=${this.port}`, "-rpcbind=127.0.0.1", "-rpcallowip=127.0.0.1", "-fallbackfee=0.0002", "-printtoconsole=0"];
+    const args = ["-regtest", "-server=1", "-listen=0", `-datadir=${dir}`, "-rpcuser=kruskal", "-rpcpassword=boli-regtest-only", `-rpcport=${this.port}`, "-rpcbind=127.0.0.1", "-rpcallowip=127.0.0.1", "-fallbackfee=0.0002", "-printtoconsole=0"];
     // Inside WSL the data directory must exist first: make it, then replace the shell with the node.
     const argv = this.cmd.kind === "wsl" ? [...this.cmd.argv.slice(0, -2), "--exec", "bash", "-c", 'mkdir -p "$0" && exec "$@"', dir, this.cmd.argv.at(-1)!, ...args] : [...this.cmd.argv, ...args];
     this.child = spawn(argv[0]!, argv.slice(1), { stdio: "ignore" });

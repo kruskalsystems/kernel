@@ -1,7 +1,7 @@
 {
-  "name": "@boli/evidence-sdk",
+  "name": "@kruskal/evidence-sdk",
   "version": "0.1.0",
-  "description": "Typed client for the Boli evidence routes, and the offline verifier for signed receipts and audit logs. Test mode.",
+  "description": "Typed client for the Kruskal evidence routes, and the offline verifier for signed receipts and audit logs. Test mode.",
   "keywords": [
     "evidence",
     "receipts",
@@ -33,7 +33,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "boli-verify": "./bin/boli-verify.mjs"
+    "kruskal-verify": "./bin/kruskal-verify.mjs"
   },
   "files": [
     "dist",
@@ -48,12 +48,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bolitechnology/kernel.git",
+    "url": "git+https://github.com/kruskalsystems/kernel.git",
     "directory": "finance/sdk"
   },
-  "homepage": "https://boli.technology",
+  "homepage": "https://kruskal.systems",
   "bugs": {
-    "url": "https://github.com/bolitechnology/kernel/issues"
+    "url": "https://github.com/kruskalsystems/kernel/issues"
   },
   "publishConfig": {
     "access": "public"

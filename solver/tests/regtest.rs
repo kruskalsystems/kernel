@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //! Consensus oracle: builds the vault output, solves, and has Bitcoin Core (regtest) accept the spend with
-//! testmempoolaccept, mine it, and reject tampered variants. Skipped unless BOLI_BITCOIN_DIR (a Bitcoin Core `bin`
-//! directory) or BOLI_BITCOIN_WSL (the same inside WSL) names the binaries. Regtest only.
+//! testmempoolaccept, mine it, and reject tampered variants. Skipped unless KRUSKAL_BITCOIN_DIR (a Bitcoin Core `bin`
+//! directory) or KRUSKAL_BITCOIN_WSL (the same inside WSL) names the binaries. Regtest only.
 
-use boli_solver::keys::Keys;
-use boli_solver::params::Params;
-use boli_solver::search::*;
+use kruskal_solver::keys::Keys;
+use kruskal_solver::params::Params;
+use kruskal_solver::search::*;
 use serde_json::{json, Value};
 use std::process::Command;
 use std::sync::atomic::AtomicBool;
@@ -19,12 +19,12 @@ impl Node {
     fn find() -> Option<Node> {
         let n = NODES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let port = 18950 + (std::process::id() % 400) as u16 + 400 * n;
-        if let Ok(wsl) = std::env::var("BOLI_BITCOIN_WSL") {
-            let dir = format!("/tmp/boli-solver-regtest-{}-{n}", std::process::id());
-            return Some(Node { prefix: vec!["wsl".into(), "-d".into(), std::env::var("BOLI_WSL_DISTRO").unwrap_or("Ubuntu".into()), "--".into(), wsl], datadir: dir, port, child: Default::default() });
+        if let Ok(wsl) = std::env::var("KRUSKAL_BITCOIN_WSL") {
+            let dir = format!("/tmp/kruskal-solver-regtest-{}-{n}", std::process::id());
+            return Some(Node { prefix: vec!["wsl".into(), "-d".into(), std::env::var("KRUSKAL_WSL_DISTRO").unwrap_or("Ubuntu".into()), "--".into(), wsl], datadir: dir, port, child: Default::default() });
         }
-        let d = std::env::var("BOLI_BITCOIN_DIR").ok()?;
-        let dir = std::env::temp_dir().join(format!("boli-solver-regtest-{}-{n}", std::process::id()));
+        let d = std::env::var("KRUSKAL_BITCOIN_DIR").ok()?;
+        let dir = std::env::temp_dir().join(format!("kruskal-solver-regtest-{}-{n}", std::process::id()));
         Some(Node { prefix: vec![format!("{d}/bitcoind")], datadir: dir.to_string_lossy().into(), port, child: Default::default() })
     }
     fn run(&self, bin: &str, extra: &[&str]) -> Result<String, String> { self.run_in(bin, extra, None) }
@@ -80,7 +80,7 @@ fn run_level(level: &str, seed: u64) { run_level_on(level, seed, false) }
 
 /// The same on the CPU (8 threads) or, with the `gpu` feature, on the first OpenCL GPU.
 fn run_level_on(level: &str, seed: u64, gpu: bool) {
-    let Some(node) = Node::find() else { eprintln!("SKIPPED: set BOLI_BITCOIN_DIR or BOLI_BITCOIN_WSL"); return; };
+    let Some(node) = Node::find() else { eprintln!("SKIPPED: set KRUSKAL_BITCOIN_DIR or KRUSKAL_BITCOIN_WSL"); return; };
     node.start();
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         node.cli(&["createwallet", "w"]);
@@ -89,7 +89,7 @@ fn run_level_on(level: &str, seed: u64, gpu: bool) {
 
         let p = Params::level(level).unwrap();
         let keys = Keys::generate(&p, Some(seed));
-        let script = boli_solver::script::build(&p, &keys.commitments(), &keys.ordinary_pubkey());
+        let script = kruskal_solver::script::build(&p, &keys.commitments(), &keys.ordinary_pubkey());
         let script_hex = hex::encode(&script.bytes);
         let vault = node.cli(&["decodescript", &script_hex]);
         let vault_addr = vault["segwit"]["address"].as_str().unwrap().to_string();
@@ -106,8 +106,8 @@ fn run_level_on(level: &str, seed: u64, gpu: bool) {
         let options = Options { threads: 8, seed, ..Options::default() };
         #[cfg(feature = "gpu")]
         let s = if gpu {
-            let pause_ms = std::env::var("BOLI_GPU_PAUSE_MS").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
-            boli_solver::gpu::solve_gpu(&job, &options, &boli_solver::gpu::GpuOptions { device: 0, batch_log2: 26, pause_ms }, &AtomicBool::new(false), &|_| {}).expect("gpu solver")
+            let pause_ms = std::env::var("KRUSKAL_GPU_PAUSE_MS").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
+            kruskal_solver::gpu::solve_gpu(&job, &options, &kruskal_solver::gpu::GpuOptions { device: 0, batch_log2: 26, pause_ms }, &AtomicBool::new(false), &|_| {}).expect("gpu solver")
         } else { solve(&job, &options, &AtomicBool::new(false), &|_| {}).expect("solver") };
         #[cfg(not(feature = "gpu"))]
         let s = { assert!(!gpu, "built without the gpu feature"); solve(&job, &options, &AtomicBool::new(false), &|_| {}).expect("solver") };

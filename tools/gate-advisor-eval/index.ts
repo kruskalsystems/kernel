@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Synthetic evaluation of the gate advisors. Generates principal payment series with injected attacks and reports detection rate and false-hold rate
-// next to a rolling z-score baseline. Offline by default (fake clients, no network). With BOLI_TZL_KEY set it uses the live platform client for forecasts and
+// next to a rolling z-score baseline. Offline by default (fake clients, no network). With KRUSKAL_TZL_KEY set it uses the live platform client for forecasts and
 // embeddings (fewer trials by default, since every step is a call). All data is generated here; nothing real.
 // Usage: node --experimental-strip-types tools/gate-advisor-eval/index.ts [--trials N] [--seed S]
 import { ForecastAdvisor } from "../../finance/src/gate/advisors/forecast.ts";
@@ -12,7 +12,7 @@ import { IsotonicCalibrator, expectedCalibrationError, fitTemperature } from "..
 import type { Advisor, AdvisorContext, HistoryEntry } from "../../finance/src/gate/advisors/types.ts";
 
 const arg = (k: string): string | undefined => { const j = process.argv.indexOf("--" + k); return j > 0 ? process.argv[j + 1] : undefined; };
-const live = !!process.env.BOLI_TZL_KEY;
+const live = !!process.env.KRUSKAL_TZL_KEY;
 const trials = Number(arg("trials") ?? (live ? 10 : 200)), seed0 = Number(arg("seed") ?? 7);
 const mulberry = (a: number) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 let rnd = mulberry(seed0);

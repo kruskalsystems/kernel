@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //! Turns a found nonce into the witness (paper Sections 5.2.3, 5.2.4 and 6.1), and checks it with an independent
 //! ECDSA verification of the 4h relations before it is returned.
 

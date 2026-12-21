@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // Verifies a signed evidence export or bundle on this machine. No network, no account.
-//   npx boli-verify export.json
+//   npx kruskal-verify export.json
 // Exit 0: every signature and the chain verify. 1: something does not. 2: the file cannot be read.
 import { readFileSync } from "node:fs";
 import { verifyEvidenceBundle, verifyEvidenceExport } from "../dist/finance/sdk/src/index.js";
 
 const file = process.argv[2];
-if (!file || file.startsWith("-")) { console.error("usage: boli-verify <export.json or bundle.json>"); process.exit(2); }
+if (!file || file.startsWith("-")) { console.error("usage: kruskal-verify <export.json or bundle.json>"); process.exit(2); }
 let doc;
 try { doc = JSON.parse(readFileSync(file, "utf8")); } catch (e) { console.error(`cannot read ${file}: ${e.message}`); process.exit(2); }
 const isExport = doc !== null && typeof doc === "object" && "bundle" in doc;

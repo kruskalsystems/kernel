@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Synthetic known-answer vectors for the Boli side of the planned Cosmos ML-DSA-65 binding (not a real SignDoc).
+// Synthetic known-answer vectors for the Kruskal side of the planned Cosmos ML-DSA-65 binding (not a real SignDoc).
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";

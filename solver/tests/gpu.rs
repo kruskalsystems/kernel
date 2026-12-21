@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //! The GPU kernel against the CPU path. Needs the `gpu` feature and an OpenCL GPU device; without a device the tests
-//! say so and pass (set BOLI_GPU_REQUIRED=1 to make a missing device a failure).
+//! say so and pass (set KRUSKAL_GPU_REQUIRED=1 to make a missing device a failure).
 #![cfg(feature = "gpu")]
-use boli_solver::gpu::{devices, solve_gpu, GpuOptions, Scanner};
-use boli_solver::keys::Keys;
-use boli_solver::params::Params;
-use boli_solver::search::*;
+use kruskal_solver::gpu::{devices, solve_gpu, GpuOptions, Scanner};
+use kruskal_solver::keys::Keys;
+use kruskal_solver::params::Params;
+use kruskal_solver::search::*;
 use std::sync::atomic::AtomicBool;
 
 fn template() -> Template {
@@ -20,7 +20,7 @@ fn have_gpu() -> bool {
     match devices() {
         Ok(d) if !d.is_empty() => { eprintln!("OpenCL GPU devices: {d:?}"); true }
         other => {
-            if std::env::var("BOLI_GPU_REQUIRED").is_ok() { panic!("no OpenCL GPU device: {other:?}"); }
+            if std::env::var("KRUSKAL_GPU_REQUIRED").is_ok() { panic!("no OpenCL GPU device: {other:?}"); }
             eprintln!("SKIPPED: no OpenCL GPU device ({other:?})");
             false
         }

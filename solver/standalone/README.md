@@ -63,7 +63,7 @@ milliseconds to seconds and exist for tests.
 You need [Bitcoin Core](https://bitcoincore.org/en/download/) (tested with v32.1) and a Rust toolchain.
 
 ```sh
-git clone https://github.com/bolitechnology/bitcoin-vault
+git clone https://github.com/kruskalsystems/bitcoin-vault
 cd bitcoin-vault
 cargo test --release --locked                       # unit, property, paper-table and vector tests
 
@@ -94,20 +94,20 @@ The same flow as a test, with three negative cases (payment reduced by one satos
 public key, a changed `nLockTime`):
 
 ```sh
-BOLI_BITCOIN_DIR=/path/to/bitcoin-32.1/bin cargo test --release --locked --test regtest -- --nocapture
+KRUSKAL_BITCOIN_DIR=/path/to/bitcoin-32.1/bin cargo test --release --locked --test regtest -- --nocapture
 ```
 
 Step by step, with the command line:
 
 ```sh
 cargo build --release --locked
-target/release/boli-solver keygen  --level segwit-80 --out keys.json     # secret until the vault is spent
-target/release/boli-solver address --keys keys.json                      # witness script and P2WSH scriptPubKey
+target/release/kruskal-solver keygen  --level segwit-80 --out keys.json     # secret until the vault is spent
+target/release/kruskal-solver address --keys keys.json                      # witness script and P2WSH scriptPubKey
 # fund the scriptPubKey, then describe the spend:
 #   request.json = {"inputs":[{"txid":"..","vout":0,"value_sats":1000000}],
 #                   "outputs":[{"script_pub_key":"0014..","value_sats":997000}],
 #                   "fee_sats":3000,"bit_level":"segwit-80"}
-target/release/boli-solver solve --keys keys.json --request request.json --threads 16
+target/release/kruskal-solver solve --keys keys.json --request request.json --threads 16
 # prints {"ok":true,"tx_hex":"...","trials":...,"solver_ms":...}; broadcast tx_hex with bitcoin-cli sendrawtransaction
 ```
 
@@ -117,9 +117,9 @@ The GPU backend needs an OpenCL runtime (the GPU vendor's driver provides one).
 
 ```sh
 cargo build --release --locked --features gpu
-target/release/boli-solver devices                                        # OpenCL GPUs found
+target/release/kruskal-solver devices                                        # OpenCL GPUs found
 cargo test --release --locked --features gpu --test gpu                   # GPU kernel against the CPU path
-target/release/boli-solver rate --level segwit-88 --trials 8589934592 --gpu
+target/release/kruskal-solver rate --level segwit-88 --trials 8589934592 --gpu
 LEVEL=segwit-88 GPU=1 BITCOIN_BIN=/path/to/bitcoin-32.1/bin scripts/regtest-demo.sh
 LEVEL=segwit-91 GPU=1 BITCOIN_BIN=/path/to/bitcoin-32.1/bin scripts/regtest-demo.sh
 ```
@@ -198,7 +198,7 @@ SHA-256 compression is written from FIPS 180-4 and every hit it reports is repea
 | `src/sighash.rs`, `src/predicate.rs`, `src/search.rs` | BIP143 digests with midstate reuse, the distance predicate, the CPU search |
 | `src/gpu.rs`, `src/gpu_kernel.cl` | the OpenCL backend (feature `gpu`) |
 | `src/witness.rs` | the witness, with an independent check of every ECDSA relation before it is returned |
-| `src/main.rs` | the `boli-solver` command line |
+| `src/main.rs` | the `kruskal-solver` command line |
 | `tests/` | paper-table and property tests, GPU-against-CPU tests, known-answer vectors, Bitcoin Core regtest |
 | `vectors/lock.json` | known-answer vectors: scripts for every level, full spends at the test levels |
 | `scripts/regtest-demo.sh` | one vault and one spend on regtest |
@@ -213,6 +213,6 @@ reporting on this repository (Security tab, "Report a vulnerability"). See [SECU
 
 ## Licence
 
-Copyright 2026 Boli and contributors. Licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or
+Copyright 2026 Kruskal and contributors. Licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or
 the [MIT license](LICENSE-MIT), at your option. Contributions are accepted under the same terms; see
 [CONTRIBUTING.md](CONTRIBUTING.md).

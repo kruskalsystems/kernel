@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //
 //   node --experimental-strip-types tools/btc-exposure-audit/cli.ts [--json] [file]    (stdin when no file)
 import { readFileSync } from "node:fs";

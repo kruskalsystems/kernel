@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
-use boli_solver::keys::Keys;
-use boli_solver::params::Params;
-use boli_solver::predicate::*;
-use boli_solver::script;
-use boli_solver::search::*;
-use boli_solver::sighash::*;
-use boli_solver::u256::{self, U};
+// Copyright 2026 Kruskal and contributors.
+use kruskal_solver::keys::Keys;
+use kruskal_solver::params::Params;
+use kruskal_solver::predicate::*;
+use kruskal_solver::script;
+use kruskal_solver::search::*;
+use kruskal_solver::sighash::*;
+use kruskal_solver::u256::{self, U};
 use proptest::prelude::*;
 use std::sync::atomic::AtomicBool;
 
@@ -177,11 +177,11 @@ fn solves_debug_level_and_relations_verify() {
     assert!(s.assignment.arrangements <= 120);
     // tampering: change one byte of a T item and the relations no longer verify
     let digests = j.digests(s.sequence, s.locktime);
-    let mut w = boli_solver::witness::Witness { stack: s.stack.clone() };
-    boli_solver::witness::verify_relations(&j.params, &w, &digests).unwrap();
+    let mut w = kruskal_solver::witness::Witness { stack: s.stack.clone() };
+    kruskal_solver::witness::verify_relations(&j.params, &w, &digests).unwrap();
     let n = w.stack.len();
     w.stack[n - 1 - 6][10] ^= 1; // position 1 tag/T region
-    assert!(boli_solver::witness::verify_relations(&j.params, &w, &digests).is_err() || w.stack[n - 1 - 6] != s.stack[n - 1 - 6]);
+    assert!(kruskal_solver::witness::verify_relations(&j.params, &w, &digests).is_err() || w.stack[n - 1 - 6] != s.stack[n - 1 - 6]);
 }
 
 #[test]

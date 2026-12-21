@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //! A clean-room solver for the P2WSH introspection-signature lock described in the published PQSB paper. See NOTICE.
 
 #[cfg(feature = "gpu")]

@@ -3,7 +3,7 @@
 param([string]$Out = "distribution.jsonl")
 function Run($mask, $argline, $tag) {
   Add-Content $Out "# $tag"
-  $p = Start-Process -FilePath "target\release\boli-solver.exe" -ArgumentList $argline -PassThru -NoNewWindow -RedirectStandardOutput "$env:TEMP\bd.out"
+  $p = Start-Process -FilePath "target\release\kruskal-solver.exe" -ArgumentList $argline -PassThru -NoNewWindow -RedirectStandardOutput "$env:TEMP\bd.out"
   $p.PriorityClass = 'BelowNormal'; try { $p.ProcessorAffinity = [IntPtr]$mask } catch {}
   $p.WaitForExit(); Get-Content "$env:TEMP\bd.out" | Add-Content $Out
 }

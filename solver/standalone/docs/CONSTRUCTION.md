@@ -36,7 +36,7 @@ numbers below refer to it. Where this page and the code differ, the code and its
   (Section 5.2.1): the interval `(0, q/2)` is cut into `N` slots, each scalar is uniform in its slot, and the slot
   order is shuffled.
 
-The key file (`boli-solver keygen`) holds the scalars and the ordinary secret key. It is secret until the vault is
+The key file (`kruskal-solver keygen`) holds the scalars and the ordinary secret key. It is secret until the vault is
 spent and is of no use afterwards.
 
 ## The locking script

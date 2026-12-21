@@ -40,7 +40,7 @@ test("P2SH and P2WSH depend on the script", () => {
   assert.equal(audit(P2WSH).exposure, "DEPENDS");
   assert.equal(audit(P2WSH, { spentBefore: true }).exposure, "EXPOSED");
 });
-test("Boli vault form is hash-only until spend", () => {
+test("Kruskal vault form is hash-only until spend", () => {
   const r = audit(P2WSH, { boliVault: true });
   assert.equal(r.exposure, "HIDDEN");
   assert.match(r.note, /Hash-only until spend/);

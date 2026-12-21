@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// Copyright 2026 Boli and contributors.
+// Copyright 2026 Kruskal and contributors.
 //! Lock parameters (paper Sections 5.2.4, 6.3 and 6.4) and the figures derived from them.
 
 use crate::u256::{self, U};
