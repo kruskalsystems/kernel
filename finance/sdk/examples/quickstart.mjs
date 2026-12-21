@@ -22,7 +22,7 @@ const termsId = termsAt > 0 ? process.argv[termsAt + 1] : undefined;
 
 const status = await fetch(`${baseUrl}/status`, { headers: { authorization: `Bearer ${apiKey}` } }).catch(() => null);
 if (!status) { console.error(`${baseUrl} cannot be reached.`); process.exit(1); }
-if (status.headers.get("x-boli-mode") !== "test") { console.error("The service did not answer X-Boli-Mode: test. Stopping: this example is for the sandbox."); process.exit(1); }
+if (status.headers.get("x-kruskal-mode") !== "test") { console.error("The service did not answer X-Kruskal-Mode: test. Stopping: this example is for the sandbox."); process.exit(1); }
 console.log(`Sandbox at ${baseUrl}: nothing here moves real value.`);
 
 const kruskal = new KruskalEvidenceClient({ baseUrl, apiKey });
