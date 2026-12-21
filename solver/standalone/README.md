@@ -208,7 +208,7 @@ SHA-256 compression is written from FIPS 180-4 and every hit it reports is repea
 
 ## Security
 
-Report vulnerabilities privately to **security@boli.technology**, or through GitHub's private vulnerability
+Report vulnerabilities privately to **security@kruskal.systems**, or through GitHub's private vulnerability
 reporting on this repository (Security tab, "Report a vulnerability"). See [SECURITY.md](SECURITY.md).
 
 ## Licence

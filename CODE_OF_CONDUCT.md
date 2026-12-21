@@ -19,7 +19,7 @@ takes part, in issues, pull requests, reviews and any other project space, is ex
 
 ## Reporting
 
-Write to **security@boli.technology** with "Conduct" in the subject. Reports are read by the maintainers and kept
+Write to **security@kruskal.systems** with "Conduct" in the subject. Reports are read by the maintainers and kept
 confidential. Maintainers may remove comments, close or lock threads, and block accounts that break these rules.
 
 ## Scope

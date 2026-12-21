@@ -8,7 +8,7 @@ input crash or stall the solver is a security issue.
 
 Report privately, in either of two ways:
 
-- email **security@boli.technology**, or
+- email **security@kruskal.systems**, or
 - use GitHub's private vulnerability reporting: the **Security** tab of this repository, then
   **Report a vulnerability**.
 
