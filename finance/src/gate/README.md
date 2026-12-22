@@ -1,5 +1,7 @@
 # Pre-execution gate (reference)
 
+This reference implementation is open under MIT or Apache-2.0. The tests use fixtures and simulated device attestation. The gate has had no independent security review. Integrators supply their own trusted inputs and enforcement at the signer. Kruskal operates its hosted authorization service separately.
+
 A pure TypeScript module that decides allow, hold or refuse on a payment instruction before anything is signed or sent. No network, no wall clock (the clock is injected), deterministic. It signs nothing: on allow it returns a signing request for the caller to pass to the signer.
 
 Checks, in order:

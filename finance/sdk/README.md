@@ -1,5 +1,7 @@
 # @kruskal/evidence-sdk (test mode)
 
+This SDK is available under MIT or Apache-2.0. You can verify a receipt locally without a Kruskal account or a network call. Using the hosted API requires separate access. The SDK licence covers the client and verifier. See [what Kruskal publishes](https://kruskal.systems/developers/#open-source).
+
 A typed TypeScript client for the Kruskal evidence routes, and the offline verifier for signed receipts, audit logs and exports. It runs on Node 22.14 or later. It has one runtime dependency, `@noble/post-quantum` (ML-DSA; not audited, passes NIST ACVP vectors, differentially tested against OpenSSL 3.5.5 on 5 December 2026). Everything is test mode: nothing moves money.
 
 The package is not on the npm registry yet. Install the tarball the platform serves:

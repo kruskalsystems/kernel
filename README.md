@@ -1,5 +1,9 @@
 # Kruskal kernel
 
+**What you can build.** Use this repository under MIT or Apache-2.0, including in commercial products. You can check a receipt offline, integrate the SDK or adapt the [reference gate](finance/src/gate/) to evaluate instructions before signing.
+
+**What Kruskal operates.** The proprietary platform manages accounts, checks current signing authority, coordinates shared budgets and reconciles outcomes across connected routes. The hosted service and wallet application are separate from this repository. [Compare the two layers](https://kruskal.systems/developers/#open-source).
+
 An open kernel for verifiable evidence of what a system approved and signed, with signature agility from Ed25519 to post-quantum schemes: a specification, conformance vectors, a small verifier in Rust and WebAssembly, a trusted view, attestation verifiers, a measured runtime, and chain bindings for one-time and post-quantum keys.
 
 Anyone can check a receipt, an audit log or an export offline, with no account and no call to the party that
@@ -37,7 +41,7 @@ Chain bindings for one-time and post-quantum keys:
 | `src/chains/registry.ts` | The test-network registry. |
 
 `finance/` is Kruskal's open finance layer, a separate part built on the kernel: the evidence SDK, clear-signing
-descriptors and decoders, and the Solana binding in TypeScript. The kernel imports nothing from it. See
+descriptors and decoders, the reference payment gate and the Solana binding in TypeScript. The kernel imports nothing from it. See
 `finance/README.md`.
 
 ## Build and run the conformance vectors

@@ -1,5 +1,7 @@
 # Bitcoin one-time vault
 
+The vault and solver are open source under MIT or Apache-2.0. You can run them independently of Kruskal’s hosted service. The [kernel](https://github.com/kruskalsystems/kernel) also publishes verification tools and chain bindings. The [commercial platform](https://kruskal.systems/developers/#open-source) manages account access, authorization policy and reconciliation separately.
+
 A Bitcoin vault whose spend is authorised by hash-based one-time secrets, on the consensus and relay rules Bitcoin
 has today: an ordinary P2WSH output, a standard transaction, no soft fork.
 

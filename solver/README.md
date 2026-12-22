@@ -1,6 +1,6 @@
 # kruskal-solver
 
-An independent solver for the P2WSH (SegWit v0) introspection-signature lock described in the published PQSB paper. Clean-room: see `NOTICE`.
+This open-source solver implements the P2WSH (SegWit v0) introspection-signature lock described in the published PQSB paper. Use it under MIT or Apache-2.0. The [standalone vault](https://github.com/kruskalsystems/bitcoin-vault) runs independently of the hosted platform. Clean-room: see `NOTICE`.
 
 Experimental, unaudited, regtest and test mode only. The 80-bit level is an in-flight forgery bound against a classical attacker, not quantum safety and not a vault for value.
 
