@@ -1,0 +1,14 @@
+{
+  "name": "@kruskal/edge",
+  "type": "module",
+  "version": "0.1.0-preview.1",
+  "description": "Browser and Node proof checks for Tenzro identities and work-linked escrow",
+  "license": "(MIT OR Apache-2.0) AND Apache-2.0",
+  "exports": {
+    ".": { "types": "./edge.d.mts", "default": "./edge.mjs" },
+    "./tenzro": "./tenzro/tenzro_light_wasm.js",
+    "./tenzro.wasm": "./tenzro/tenzro_light_wasm_bg.wasm"
+  },
+  "files": ["edge.mjs","edge.d.mts","tenzro","README.md","LICENSE-*"],
+  "scripts": { "test": "node --test test/edge.test.mjs" }
+}

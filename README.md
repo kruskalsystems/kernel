@@ -1,5 +1,7 @@
 # Kruskal kernel
 
+[Kruskal Edge](https://kruskal.systems/edge/) verifies human and machine identity records and checks that a Tenzro escrow matches an accepted agent task. The browser replay uses signed test checkpoints. No funds move. The [open SDK](https://github.com/kruskalsystems/kernel/tree/main/finance/edge) leaves authentication, result acceptance and signing with the application. The Edge adapter uses MIT or Apache-2.0. The bundled Tenzro verifier and test generator carry Apache-2.0 and the included third-party notices.
+
 **What you can build.** Use this repository under MIT or Apache-2.0, including in commercial products. You can check a receipt offline, integrate the SDK or adapt the [reference gate](finance/src/gate/) to evaluate instructions before signing.
 
 **What Kruskal operates.** The proprietary platform manages accounts, checks current signing authority, coordinates shared budgets and reconciles outcomes across connected routes. The hosted service and wallet application are separate from this repository. [Compare the two layers](https://kruskal.systems/developers/#open-source).

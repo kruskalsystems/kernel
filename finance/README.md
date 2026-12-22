@@ -1,5 +1,7 @@
 # finance: Kruskal's open finance layer
 
+[Kruskal Edge](https://kruskal.systems/edge/) verifies human and machine identity records and checks that a Tenzro escrow matches an accepted agent task. The browser replay uses signed test checkpoints. No funds move. The [open SDK](https://github.com/kruskalsystems/kernel/tree/main/finance/edge) leaves authentication, result acceptance and signing with the application. The Edge adapter uses MIT or Apache-2.0. The bundled Tenzro verifier and test generator carry Apache-2.0 and the included third-party notices.
+
 Open under the same terms as the rest of this repository (`MIT OR Apache-2.0`), and separate from the kernel:
 the kernel is generic and imports nothing from here; this part builds on it.
 

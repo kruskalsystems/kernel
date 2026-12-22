@@ -1,5 +1,7 @@
 # @kruskal/evidence-sdk (test mode)
 
+[Kruskal Edge](https://kruskal.systems/edge/) verifies human and machine identity records and checks that a Tenzro escrow matches an accepted agent task. The browser replay uses signed test checkpoints. No funds move. The [open SDK](https://github.com/kruskalsystems/kernel/tree/main/finance/edge) leaves authentication, result acceptance and signing with the application. Import `commitment`, `reference` and `inspect` from `@kruskal/evidence-sdk/edge`. Supply the Tenzro light client separately or use the standalone [Edge archive](https://kruskal.systems/edge/kruskal-edge.tgz) with WebAssembly included.
+
 This SDK is available under MIT or Apache-2.0. You can verify a receipt locally without a Kruskal account or a network call. Using the hosted API requires separate access. The SDK licence covers the client and verifier. See [what Kruskal publishes](https://kruskal.systems/developers/#open-source).
 
 A typed TypeScript client for the Kruskal evidence routes, and the offline verifier for signed receipts, audit logs and exports. It runs on Node 22.14 or later. It has one runtime dependency, `@noble/post-quantum` (ML-DSA; not audited, passes NIST ACVP vectors, differentially tested against OpenSSL 3.5.5 on 5 December 2026). Everything is test mode: nothing moves money.
