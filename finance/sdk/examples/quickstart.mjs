@@ -4,7 +4,7 @@
 //
 //   KRUSKAL_API_KEY_FILE=./kruskal.key node node_modules/@kruskal/evidence-sdk/examples/quickstart.mjs [--terms TERMS_ID]
 //
-// KRUSKAL_API_KEY_FILE  a file holding your sandbox key (bm_test_...), default ./kruskal.key
+// KRUSKAL_API_KEY_FILE  a file holding your sandbox key (ks_test_...), default ./kruskal.key
 // KRUSKAL_URL           the API, default https://api.kruskal.systems
 // --terms ID         the id of Terms you put in force in the console (Terms page). A request inside
 //                    their limits is decided and the decision is a signed receipt in their log.
@@ -16,7 +16,7 @@ const baseUrl = (process.env.KRUSKAL_URL ?? "https://api.kruskal.systems").repla
 const keyFile = process.env.KRUSKAL_API_KEY_FILE ?? "./kruskal.key";
 let apiKey;
 try { apiKey = readFileSync(keyFile, "utf8").trim(); } catch { console.error(`No key file at ${keyFile}. Save your sandbox key there, or set KRUSKAL_API_KEY_FILE.`); process.exit(2); }
-if (!apiKey.startsWith("bm_test_")) { console.error(`${keyFile} does not hold a sandbox key (bm_test_...).`); process.exit(2); }
+if (!apiKey.startsWith("ks_test_")) { console.error(`${keyFile} does not hold a sandbox key (ks_test_...).`); process.exit(2); }
 const termsAt = process.argv.indexOf("--terms");
 const termsId = termsAt > 0 ? process.argv[termsAt + 1] : undefined;
 

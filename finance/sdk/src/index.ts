@@ -14,7 +14,7 @@ export type StatefulSchemeId = "xmss-sha2-10-256" | "wots-plus-sha2-256" | "ed25
 
 export interface ClientOptions {
   baseUrl: string;
-  /** An API key (`bm_test_...`) or an access token carrying `evidence:read` and `evidence:write`. */
+  /** An API key (`ks_test_...`) or an access token carrying `evidence:read` and `evidence:write`. */
   apiKey: string;
   fetch?: typeof fetch;
 }
