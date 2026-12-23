@@ -2,6 +2,7 @@
 // A typed client for the evidence routes of Kruskal, and the offline verifier. Test mode:
 // nothing moves money. Uses the global fetch of Node 22.
 
+export { verifyPaymentProof, type PaymentExpectation, type PaymentProofResult } from "../../../src/verifier/payment-proof.ts";
 export {
   verifyEvidenceBundle, verifyEvidenceExport, verifyReceiptOffline, keyCommitment,
   type EvidenceBundle, type EvidenceExport, type EvidenceVerdict, type ExportVerdict, type EvidenceKey, type EvidenceReceipt,

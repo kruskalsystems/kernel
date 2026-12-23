@@ -1,5 +1,7 @@
 # Kruskal kernel
 
+[Verify a payment decision offline](finance/sdk/README.md#verify-an-approved-payment-offline) with the public SDK. The example checks the issuer and the approvers independently and catches a one-cent change. Wallet key checks run separately in the [wallet preview](https://kruskal.systems/wallet/#protection).
+
 [Kruskal Edge](https://kruskal.systems/edge/) verifies human and machine identity records and checks that a Tenzro escrow matches an accepted agent task. The browser replay uses signed test checkpoints. No funds move. The [open SDK](https://github.com/kruskalsystems/kernel/tree/main/finance/edge) leaves authentication, result acceptance and signing with the application. The Edge adapter uses MIT or Apache-2.0. The bundled Tenzro verifier and test generator carry Apache-2.0 and the included third-party notices.
 
 **What you can build.** Use this repository under MIT or Apache-2.0, including in commercial products. You can check a receipt offline, integrate the SDK or adapt the [reference gate](finance/src/gate/) to evaluate instructions before signing.

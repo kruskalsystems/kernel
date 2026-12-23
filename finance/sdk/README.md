@@ -16,7 +16,7 @@ npm install https://platform.kruskal.systems/downloads/kruskal-evidence-sdk.tgz
 import { KruskalEvidenceClient, verifyEvidenceExport } from "@kruskal/evidence-sdk";
 
 const client = new KruskalEvidenceClient({ baseUrl: "https://api.example.test", apiKey: process.env.KRUSKAL_KEY! });
-const log = await client.createLog({ scheme: "ed25519+ml-dsa-65" }); // the hybrid is opt-in; ed25519 is the default and is not post-quantum
+const log = await client.createLog({ scheme: "ed25519+ml-dsa-65" }); // explicit hybrid selection for this example
 await client.issueReceipt(log.id, { decision: "allowed" });
 const exported = await client.exportEvidence(log.id);
 console.log(verifyEvidenceExport(exported).valid); // offline: no network, no account
@@ -30,3 +30,35 @@ console.log(verifyEvidenceExport(exported).valid); // offline: no network, no ac
 - Licence: MIT OR Apache-2.0, at your option (`LICENSE` is the Apache-2.0 text, `LICENSE-MIT` the MIT text).
 
 Building from this repository: `npm run sdk:build` at the repository root (output in `finance/sdk/dist`). The package has not been published to a registry.
+
+## Verify an approved payment offline
+
+Run the installed example with Node 24.22.1 or later.
+
+```sh
+node node_modules/@kruskal/evidence-sdk/examples/payment-proof.mjs
+```
+
+Both test receipts have valid issuer signatures. The original €125.00 passes. A second receipt for €125.01 fails with `approval_binding` because it reuses the first approvals.
+
+```ts
+import { verifyPaymentProof, type PaymentExpectation, type EvidenceReceipt } from "@kruskal/evidence-sdk";
+
+function approvedBy(receipt: EvidenceReceipt, expected: PaymentExpectation) {
+  const result = verifyPaymentProof(receipt, expected);
+  if (!result.valid) throw new Error(result.reason);
+  return result.signed;
+}
+```
+
+Supply the expectation independently of the receipt. Trusting both files from the same unverified sender defeats the check.
+
+| Field | What the auditor supplies |
+| --- | --- |
+| `receipt_key` | Trusted ML-DSA-65 issuer key record, including purpose, validity interval and revocation state |
+| `policy_sha256` | Lowercase SHA-256 digest of the canonical quorum policy |
+| `payment` | Exact `terms_id`, `request_id`, `agent_id`, `asset`, `recipient` and positive integer `amount` string in agreed units |
+
+This test profile registers two Ed25519 keys and two ML-DSA-65 keys. At least one of each must sign. The reader rejects unknown, duplicate or invalid votes, even if other votes suffice. A passing result establishes approval of those six fields. Check freshness, fees, network, execution and settlement separately.
+
+The [wallet protection preview](https://kruskal.systems/wallet/#protection) checks passkey access and key reproduction locally. Its private wallet SDK handles those checks. This evidence SDK takes public records only. Never pass it a recovery code, PRF output or signing secret.
